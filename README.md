@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Recherche de données
 
-## Getting Started
+Application Next.js pour explorer un fichier de données directement dans le navigateur :
+importez un CSV ou un classeur Excel, puis recherchez, filtrez, triez et analysez chaque colonne.
+Le fichier n'est jamais envoyé sur un serveur.
 
-First, run the development server:
+## Fonctionnalités
+
+- Import CSV, TSV et Excel `.xlsx` (choix de la feuille si le classeur en a plusieurs), jusqu'à 50 Mo
+- Détection automatique du séparateur (`,` `;` tabulation) et du type de chaque colonne : nombre, date ou texte
+- Nombres au format français (`1 234,5`) ou anglais (`1,234.5`), dates `2025-03-14` ou `14/03/2025`
+- Recherche dans toutes les colonnes, sans tenir compte des accents ni des majuscules, avec surlignage
+- Filtres par colonne : intervalle pour les nombres et les dates, liste de valeurs ou « contient » pour le texte
+- Tri par colonne, pagination (25, 50 ou 100 lignes)
+- Répartition de chaque colonne dans l'en-tête du tableau, et détail dans le panneau latéral :
+  remplies, vides, distinctes, moyenne, médiane, écart-type, coefficient de variation, histogramme, valeurs fréquentes
+- Export CSV des lignes affichées
+- Sur téléphone : affichage en fiches (une par ligne) ou en tableau, panneau des colonnes en tiroir
+- Texte arabe affiché de droite à gauche automatiquement dans les cellules
+- Jeu d'exemple fictif : contrôle qualité de 140 lots de comprimés de metformine 500 mg
+
+## Démarrer
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Puis ouvrir http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mise en ligne sur Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Importer le dépôt dans Vercel : le framework Next.js est détecté automatiquement, aucune variable d'environnement n'est nécessaire.
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/            page d'accueil, mise en page, styles globaux (jetons de couleur)
+  components/     Welcome (import), Explorer (écran principal), DataTable, ColumnPanel, Charts, ui
+  lib/
+    data.ts       lecture des nombres et des dates, détection des types
+    load.ts       lecture des fichiers CSV et Excel
+    analyse.ts    recherche, filtres, tri, statistiques, export CSV
+    sample.ts     jeu d'exemple
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Technologies
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js (App Router), React, TypeScript, Tailwind CSS, Papa Parse (CSV), read-excel-file (Excel), polices IBM Plex.
